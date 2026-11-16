@@ -1,8 +1,7 @@
+import { Link } from "react-router-dom";
 
-export default function Posting({company,role,status,appliedOn,source,url,notes}){
+export default function Posting({id,company,role,status,appliedOn,source,url,notes}){
 
-
-    //Badge is set by a String that wil lbe passed in to className
     const badgeClass=`badge badge-${status} `;
 
     return(
@@ -10,7 +9,7 @@ export default function Posting({company,role,status,appliedOn,source,url,notes}
             <div className="grow">
                 
                 <h3>
-                    <a href="#">{role}</a>
+                    <Link to={`/applications/${id}`}>{role}</Link>
                 </h3>
                 <p className="company">{company}</p>
                 <div className="meta">

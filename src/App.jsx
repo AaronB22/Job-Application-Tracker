@@ -1,20 +1,41 @@
+import { useSearchParams } from 'react-router-dom';
 import { applications } from './applications';
 import List from './compomemts/List';
 import Summary from './compomemts/Summary';
+import Filters from './compomemts/Filters';
 
 export default function App() {
+	const [searchParams, setSearchParams] = useSearchParams();
+	const status = searchParams.get('status') ?? '';
+	const query = searchParams.get('q') ?? '';
+
+	function updateParam(key, value, options) {
+		const next = new URLSearchParams(searchParams);
+		if (value) next.set(key, value);
+		else next.delete(key);
+		setSearchParams(next, options);
+	}
+
+	const search = query.trim().toLowerCase();
+	const filtered = applications.filter(app => {
+		const matchesStatus = !status || app.status === status;
+		const matchesSearch = !search ||
+			app.role.toLowerCase().includes(search) ||
+			app.company.toLowerCase().includes(search);
+		return matchesStatus && matchesSearch;
+	});
 
 	return (
 		<>
-			<header className="site-header">
-				<div className="container">
-					<h1>Job Application Tracker</h1>
-				</div>
-			</header>
-
 			<main className="container">
 				<Summary applications={applications}/>
-				<List app={applications} />
+				<Filters
+					status={status}
+					query={query}
+					onStatus={value => updateParam('status', value)}
+					onQuery={value => updateParam('q', value, { replace: true })}
+				/>
+				<List app={filtered} />
 			</main>
 		</>
 	);
