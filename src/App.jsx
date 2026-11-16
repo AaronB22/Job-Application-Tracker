@@ -1,10 +1,11 @@
 import { useSearchParams } from 'react-router-dom';
-import { applications } from './applications';
+import useFetch from './hooks/useFetch';
 import List from './compomemts/List';
 import Summary from './compomemts/Summary';
 import Filters from './compomemts/Filters';
 
 export default function App() {
+	const { data: applications, loading, error } = useFetch('/applications.json');
 	const [searchParams, setSearchParams] = useSearchParams();
 	const status = searchParams.get('status') ?? '';
 	const query = searchParams.get('q') ?? '';
@@ -15,6 +16,9 @@ export default function App() {
 		else next.delete(key);
 		setSearchParams(next, options);
 	}
+
+	if (loading) return <p className="loading">Loading applications...</p>;
+	if (error) return <p className="error">{error}</p>;
 
 	const search = query.trim().toLowerCase();
 	const filtered = applications.filter(app => {

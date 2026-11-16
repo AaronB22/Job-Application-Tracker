@@ -1,10 +1,12 @@
 import { STATUSES } from "../statuses";
 
 export default function Filters({ status, query, onStatus, onQuery }) {
+    //"all" plus every status, one button each
     const options = ["all", ...STATUSES];
 
     return (
         <div className="filters">
+            {/* "all" sends an empty status so it gets removed from the URL */}
             {options.map(option => {
                 return (
                     <button
