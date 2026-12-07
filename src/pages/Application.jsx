@@ -1,16 +1,14 @@
 import { Navigate, useParams } from "react-router-dom";
-import useFetch from "../hooks/useFetch";
+import { useApplications } from "../context/ApplicationsContext";
 
 export default function Application() {
-    //id comes from the URL so a pasted link or reload still works
     const { id } = useParams();
-    const { data: applications, loading, error } = useFetch("/applications.json");
+    const { applications, loading, error } = useApplications();
 
     if (loading) return <p className="loading">Loading application...</p>;
     if (error) return <p className="error">{error}</p>;
 
     const app = applications.find(item => item.id === id);
-    //unknown id goes to the not found page
     if(!app){
         return <Navigate to="/not-found" replace />
     }
