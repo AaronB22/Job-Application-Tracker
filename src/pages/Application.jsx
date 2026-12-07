@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { useApplications } from "../context/ApplicationsContext";
 
 export default function Application() {
@@ -27,6 +27,9 @@ export default function Application() {
                     <p className="note">{app.notes}</p>
                 </div>
                 <span className={badgeClass} >{app.status}</span>
+            </div>
+            <div className="actions">
+                <Link className="btn" to={`/applications/${app.id}/edit`}>Edit</Link>
             </div>
         </main>
     )

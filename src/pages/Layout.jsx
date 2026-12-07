@@ -8,6 +8,7 @@ export default function Layout() {
                     <h1> Job Application Tracker</h1>
                     <nav>
                         <NavLink to="/" end>Applications</NavLink>
+                        <NavLink to="/applications/new">Add application</NavLink>
                     </nav>
                 </div>
             </header>
