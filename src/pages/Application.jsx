@@ -1,9 +1,11 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { startTransition } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useApplications } from "../context/ApplicationsContext";
 
 export default function Application() {
     const { id } = useParams();
-    const { applications, loading, error } = useApplications();
+    const { applications, loading, error, dispatch } = useApplications();
+    const navigate = useNavigate();
 
     if (loading) return <p className="loading">Loading application...</p>;
     if (error) return <p className="error">{error}</p>;
@@ -13,6 +15,14 @@ export default function Application() {
         return <Navigate to="/not-found" replace />
     }
     const badgeClass=`badge badge-${app.status} `;
+
+    function handleDelete() {
+        if (!window.confirm(`Delete the ${app.role} application at ${app.company}?`)) return;
+        startTransition(() => {
+            navigate("/");
+            dispatch({ type: "deleted", id: app.id });
+        });
+    }
 
     return(
         <main className="container">
@@ -30,6 +40,7 @@ export default function Application() {
             </div>
             <div className="actions">
                 <Link className="btn" to={`/applications/${app.id}/edit`}>Edit</Link>
+                <button type="button" className="btn btn-danger" onClick={handleDelete}>Delete</button>
             </div>
         </main>
     )
